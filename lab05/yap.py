@@ -9,17 +9,19 @@ words = {
     "color": ["pink", "blue", "mauve", "red", "transparent"]
 }
 
-template = """
-    Yesterday the color noun
-    verb preposition the coach’s
-    adjective color noun that was
-    adverb adjective before
-    """
+# Challenge: Added multiple sentence templates
+templates = [
+    "Yesterday the color noun verb preposition the coach's adjective color noun that was adverb adjective before",
+    "The adjective noun verb over the color noun",
+    "My color noun adverb verb across the room",
+    "Today I saw a adjective color noun",
+    "The noun verb under a adjective noun"
+]
 
 
 def random_sentence():
     sentence = []
-    for token in random.choice(template).split():
+    for token in random.choice(templates).split():
         if token in words:
             sentence.append(random.choice(words[token]))
         else:
@@ -29,4 +31,3 @@ def random_sentence():
 
 for _ in range(5):
     print(random_sentence())
-    
