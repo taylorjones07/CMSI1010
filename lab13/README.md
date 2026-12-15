@@ -2,7 +2,7 @@
 
 This lab uses Pygame and recursion to draw rectangles and generate randomized Mondrian-style artwork. Clicking the mouse generates a new painting.
 
-## Challenge-
+# Challenge-
 
 - I replaced the primary colors with pastel colors
 - I increased the recursion depth from 5 to 7
