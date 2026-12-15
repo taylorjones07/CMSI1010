@@ -14,18 +14,19 @@ pygame.display.set_caption("Mondrian")
 
 COLORS = [
     pygame.Color("white"),
-    pygame.Color("white"),
-    pygame.Color("white"),
-    pygame.Color("white"),
-    pygame.Color("black"),
-    pygame.Color("red"),
-    pygame.Color("blue"),
-    pygame.Color("yellow"),
+    pygame.Color("lavender"),
+    pygame.Color("pink"),
+    pygame.Color("lightpink"),
+    pygame.Color("lightblue"),
+    pygame.Color("mintcream"),
+    pygame.Color("peachpuff"),
+    pygame.Color("plum"),
 ]
 
-X_PADDING = int(WIDTH * 0.05)
-Y_PADDING = int(HEIGHT * 0.05)
-LINE_WIDTH = 5
+X_PADDING = int(WIDTH * 0.03)
+Y_PADDING = int(HEIGHT * 0.03)
+LINE_WIDTH = 3
+RECURSION_DEPTH = 7
 
 
 def draw_and_split(rect, depth):
@@ -59,7 +60,7 @@ def draw_and_split(rect, depth):
 def draw_scene():
     screen.fill(pygame.Color("white"))
     outer_rectangle = pygame.Rect(0, 0, WIDTH, HEIGHT)
-    draw_and_split(outer_rectangle, 5)
+    draw_and_split(outer_rectangle, RECURSION_DEPTH)
     pygame.display.flip()
 
 
