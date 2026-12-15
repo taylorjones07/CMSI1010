@@ -1,32 +1,35 @@
+
 from cards import deal, poker_classification
 
-while True:
-    players = input("Enter the number of players(2-10): ")
-    players = players.strip().lower()
+MIN_PLAYERS = 2
+MAX_PLAYERS = 10
+CARDS_PER_HAND = 5
 
-    # Ends it
-    if players == "bye" or players == "exit":
+while True:
+    answer = input(
+        f"Enter the number of players ({MIN_PLAYERS}-{MAX_PLAYERS}): "
+    ).strip().lower()
+
+    if answer in ("bye", "exit"):
         break
 
-    # Makes sure the user enters number
     try:
-        players = int(players)
+        players = int(answer)
     except ValueError:
-        print("Invalid number.")
+        print("Please enter a whole number.")
         continue
 
-    # Makes sure there are the correct players
-    if players < 2 or players > 10:
-        print("Enter a number between 2 and 10.")
+    if not MIN_PLAYERS <= players <= MAX_PLAYERS:
+        print(f"Enter a number between {MIN_PLAYERS} and {MAX_PLAYERS}.")
         continue
 
-    hands = deal(players, 5)
+    hands = deal(players, CARDS_PER_HAND)
 
-    # Prints the cards and hand
     for hand in hands:
-        for card in hand:
-            print(card, end=" ")
-
-        print("is a " + poker_classification(hand))
+        print(
+            " ".join(str(card) for card in hand),
+            "is a",
+            poker_classification(hand),
+        )
 
     print()

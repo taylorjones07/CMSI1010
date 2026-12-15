@@ -1,141 +1,111 @@
-
 def third_element(t):
-    # check if its a tuple
+    """Return the third element of a tuple."""
     if not isinstance(t, tuple):
-        raise TypeError
+        raise TypeError("Expected a tuple")
 
-    # check if it has 3 things
     if len(t) < 3:
-        raise IndexError
+        raise IndexError("Tuple must contain at least three elements")
 
-    # get the third thing
     return t[2]
 
 
 def reverse_pair(t):
-    # check if its a tuple
+    """Reverse a tuple of exactly two elements."""
     if not isinstance(t, tuple):
-        raise TypeError
+        raise TypeError("Expected a tuple")
 
-    # needs to have 2 things
     if len(t) != 2:
-        raise ValueError
+        raise ValueError("Tuple must contain exactly two elements")
 
-    # switch the two things
     return (t[1], t[0])
 
 
 def middle_element_of_list(a):
-    # check if its a list
+    """Return the middle element, choosing the left middle for even lengths."""
     if not isinstance(a, list):
-        raise TypeError
+        raise TypeError("Expected a list")
 
-    # check if its empty
-    if len(a) == 0:
-        raise IndexError
+    if not a:
+        raise IndexError("List must not be empty")
 
-    # find the middle
     middle = (len(a) - 1) // 2
     return a[middle]
 
 
 def unique_elements(a):
-    # check if its a list
+    """Return a set of the unique elements in a list."""
     if not isinstance(a, list):
-        raise TypeError
+        raise TypeError("Expected a list")
 
-    # get rid of repeats
     return set(a)
 
 
 def contains_duplicates(a):
-    # check if its a list
+    """Return whether a list contains duplicate elements."""
     if not isinstance(a, list):
-        raise TypeError
+        raise TypeError("Expected a list")
 
-    # see if anything repeats
     return len(a) != len(set(a))
 
 
 def is_superset(a, b):
-    # check if both are sets
+    """Return whether a contains every element of b."""
     if not isinstance(a, set) or not isinstance(b, set):
-        raise TypeError
+        raise TypeError("Expected two sets")
 
-    # see if a has everything in b
     return a.issuperset(b)
 
 
 def is_subset(a, b):
-    # check if both are sets
+    """Return whether every element of a is in b."""
     if not isinstance(a, set) or not isinstance(b, set):
-        raise TypeError
+        raise TypeError("Expected two sets")
 
-    # see if a is inside b
     return a.issubset(b)
 
 
 def is_disjoint(a, b):
-    # check if both are sets
+    """Return whether two sets have no elements in common."""
     if not isinstance(a, set) or not isinstance(b, set):
-        raise TypeError
+        raise TypeError("Expected two sets")
 
-    # see if they have nothing in common
     return a.isdisjoint(b)
 
 
 def most_frequent_value_or_values(d):
-    # check if its a dictionary
+    """Return all values tied for the highest frequency in a dictionary."""
     if not isinstance(d, dict):
-        raise TypeError
+        raise TypeError("Expected a dict")
 
-    # if its empty return an empty set
-    if len(d) == 0:
+    if not d:
         return set()
 
-    # count how many times each value shows up
     counts = {}
 
     for value in d.values():
         counts[value] = counts.get(value, 0) + 1
 
-    # find the biggest count
     highest = max(counts.values())
-    result = set()
-
-    # add the values with the biggest count
-    for value in counts:
-        if counts[value] == highest:
-            result.add(value)
-
-    return result
+    return {value for value in counts if counts[value] == highest}
 
 
 def key_is_in_both_dictionaries(d1, d2, key):
-    # check if both are dictionaries
+    """Return whether a key occurs in both dictionaries."""
     if not isinstance(d1, dict) or not isinstance(d2, dict):
-        raise TypeError
+        raise TypeError("Expected two dictionaries")
 
-    # see if the key is in both
     return key in d1 and key in d2
 
 
 def word_frequencies(s):
-    # check if its a string
+    """Count the occurrences of each whitespace-separated word."""
     if not isinstance(s, str):
-        raise TypeError
+        raise TypeError("Expected a str")
 
-    # make a dictionary for the word counts
     frequencies = {}
 
-    # go through each word
     for word in s.split():
-        if word in frequencies:
-            # add 1 if we already have the word
-            frequencies[word] += 1
-        else:
-            # start at 1 if its a new word
-            frequencies[word] = 1
+        frequencies[word] = frequencies.get(word, 0) + 1
 
     return frequencies
 

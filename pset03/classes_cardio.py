@@ -1,12 +1,14 @@
+
 import math
 
 
 class Rectangle:
+    """A rectangle with a width and height."""
+
     def __init__(self, width, height):
         self.width = width
         self.height = height
 
-    # Calculations
     def area(self):
         return self.width * self.height
 
@@ -18,10 +20,11 @@ class Rectangle:
 
 
 class Circle:
+    """A circle with a radius."""
+
     def __init__(self, radius):
         self.radius = radius
 
-    # Uses pi to calculate 
     def area(self):
         return math.pi * self.radius ** 2
 
@@ -33,42 +36,41 @@ class Circle:
 
 
 class Song:
+    """A song with a title, artist, and duration."""
+
     def __init__(self, title, artist, duration):
         self.title = title
         self.artist = artist
         self.duration = duration
 
-    # Displays the song info
     def __str__(self):
         return f"{self.title} by {self.artist} ({self.duration}s)"
 
     def play(self):
-        print("Playing " + str(self))
+        """Display the song being played."""
+        print(f"Playing {self}")
 
 
 class Playlist:
+    """A collection of songs."""
+
     def __init__(self):
-        # Starts empty
         self.songs = []
 
     def add_song(self, song):
+        """Add a song to the playlist."""
         self.songs.append(song)
 
-    # Goes through and plays songs
     def play_all(self):
+        """Play each song in the playlist."""
         for song in self.songs:
             song.play()
 
     def __str__(self):
-        if len(self.songs) == 0:
+        if not self.songs:
             return "Playlist is empty."
 
-        # Converts each into string
-        song_strings = []
-        for song in self.songs:
-            song_strings.append(str(song))
-
-        return "|".join(song_strings)
+        return "|".join(str(song) for song in self.songs)
 
 
 def test_rectangle():
@@ -80,8 +82,8 @@ def test_rectangle():
 
 def test_circle():
     circle = Circle(5)
-    assert circle.area() == 25*math.pi
-    assert circle.circumference() == 10*math.pi
+    assert circle.area() == 25 * math.pi
+    assert circle.circumference() == 10 * math.pi
     assert str(circle) == "Circle(radius=5)"
 
 
