@@ -7,7 +7,7 @@ def print_square(n):
     ***
     ***
     """
-    for square in range(n):
+    for _ in range(n):
         print("*" * n)
 
 
@@ -15,18 +15,14 @@ def is_odd(n):
     """
     Return True if n is odd, False otherwise.
     """
-    if n % 2 != 0:
-        return True
-    else:
-        return False
+    return n % 2 != 0
 
 
 def median_of_three(a, b, c):
     """
     Return the median of three numbers a, b, and c.
     """
-    numbers = sorted([a, b, c])
-    return numbers[1]
+    return sorted([a, b, c])[1]
 
 
 def is_palindrome(s):
@@ -37,15 +33,7 @@ def is_palindrome(s):
     implement it as a simple check to see if s is equal to its
     reversal.
     """
-    backwards = ""
-    # Go through each letter and build the word backwards
-    for letter in s:
-        backwards = letter + backwards
-
-    if s == backwards:
-        return True
-    else:
-        return False
+    return s == s[::-1]
 
 
 def factorial(n):
@@ -57,7 +45,6 @@ def factorial(n):
     function with a for loop.
     """
     product = 1
-    # Multiply each number from 1 to n
     for i in range(1, n + 1):
         product *= i
     return product
@@ -71,9 +58,8 @@ def count_of_latin_vowels(s):
     function using a for loop to iterate through the string.
     """
     count = 0
-    # Check each letter to see if it is a vowel
     for letter in s:
-        if letter in "aeiouAEIOU":
+        if letter.lower() in "aeiou":
             count += 1
 
     return count
@@ -83,13 +69,7 @@ def at_beginning_or_end(part, whole):
     """
     Return True if the part is a prefix or a suffix of whole.
     """
-    beginning = whole[:len(part)]
-    ending = whole[-len(part):]
-
-    if part == beginning or part == ending:
-        return True
-    else:
-        return False
+    return whole.startswith(part) or whole.endswith(part)
 
 
 def longest_string(strings):
@@ -100,7 +80,6 @@ def longest_string(strings):
     the first one encountered.
     """
     longest = ""
-    # Go through the list and keep track of the longest word
     for word in strings:
         if len(word) > len(longest):
             longest = word
@@ -118,14 +97,12 @@ def collatz(n):
     - The sequence ends when it reaches 1.
     """
     numbers = [n]
-    # Keep finding the next number until 1
     while n > 1:
         if n % 2 == 0:
             n = n // 2
         else:
             n = 3 * n + 1
-        # Add the new number to list
-        numbers = numbers + [n]
+        numbers.append(n)
 
     return numbers
 
